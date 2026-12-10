@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worlding models — Term 1 portfolio</title>
+<meta name="claude:search" content="A design portfolio website for a first term of computational and visual architecture work: a short film, a videogame and a VR experience, plus an idea for the next project. The home page shows every image and clip as a long isometric stack of cards on white with a small index; opening a folder plays its film full screen, then reveals the process, role and reflection. Minimal, archival, like a card index or a contact sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: quiet, archival, precise — a studio contact sheet.
+   IDEA: the term as a stack of index cards; each folder lifts out of the stack.
+   PICTURE: one long isometric stack of every image and clip, on white.
+   COLOUR and TYPE: paper white, near-black ink, the work itself supplies the colour; IBM Plex Sans.
+   LAYOUT: header corners, stack centre, index right; folders open full screen, film first, then the story. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#fff;--card:#f4f4f2;--ink:#141414;--mute:#8a8a86;--line:#e4e4e0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg) radial-gradient(rgba(0,0,0,.085) 1px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:28px clamp(18px,4vw,48px);z-index:5;pointer-events:none}
+.top>*{pointer-events:auto}
+.who{display:flex;gap:12px;align-items:center}.who img{width:46px;height:46px;border-radius:50%;object-fit:cover;display:block}
+.who b{display:block;font-weight:600;font-size:15px}.who span{color:var(--mute);font-size:13px}
+.ttl{font-weight:400;font-size:15px;text-align:center}.ttl span{color:var(--mute);font-weight:400}
+.clock{justify-self:end;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.thread{position:fixed;left:clamp(18px,4vw,48px);right:calc(clamp(18px,4vw,48px) + 56px);bottom:32px;margin:0;font-size:13px;color:var(--mute);z-index:4;display:flex;gap:14px;align-items:baseline;white-space:nowrap;overflow:hidden}
+.thread i{font-style:normal;flex:1;border-top:1px solid var(--line);align-self:center;min-width:12px}
+.thread b{color:var(--ink);font-weight:600}
+</style>
+<header class="top">
+  <div class="who"><img src="m/me.jpg" alt="Adithi Shenoy"><div><b>Adithi Shenoy</b><span>CVA · Term 1 · 2026</span></div></div>
+  <div class="ttl"><b>worlding</b> <span>: models</span></div>
+  <div></div>
+</header>
+<p class="thread"><b>Three worlds</b><i></i><span>stuck, loop, reset</span><i></i><span>freedom, imagination, creativity</span><i></i><span>time, space, travel, control</span><i></i><span>memory, connections, letting go</span></p>
+
+<style>
+.stage{position:fixed;inset:0;overflow:hidden}
+.iso{position:absolute;left:46%;top:54%;transform-style:preserve-3d;transform:scale(var(--s,1)) rotateX(-24deg) rotateY(-52deg)}
+.c{position:absolute;width:170px;height:118px;left:-85px;top:-118px;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s;cursor:pointer}
+.c img{width:100%;height:100%;object-fit:cover;display:block;background:var(--card);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.c.vid::after{content:"";position:absolute;right:7px;bottom:7px;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.c{opacity:var(--o,1)}.c:hover,.c.up{opacity:1}.c.dim{opacity:.08}
+.dot{position:absolute;width:6px;height:6px;left:-3px;top:-3px;border-radius:50%;background:rgba(20,20,20,.32);pointer-events:none}
+.floor{position:absolute;width:2px;height:22px;left:100px;top:-11px;background:var(--line);transform-origin:center}
+.glabel{position:absolute;left:96px;top:4px;white-space:nowrap;font-size:15px;color:var(--mute);transform-origin:left center;pointer-events:none}
+.tip{position:fixed;z-index:6;pointer-events:none;font-size:12px;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:3px;opacity:0;transition:opacity .15s;max-width:260px}
+</style>
+<main class="stage" id="stage" aria-label="Stack of project cards"><div class="iso" id="iso"></div></main>
+<div class="tip" id="tip"></div>
+
+<style>
+.idx{position:fixed;right:clamp(18px,4vw,48px);top:50%;transform:translateY(-35%);z-index:5;text-align:right;list-style:none;margin:0;padding:0}
+.idx li{margin:2px 0}
+.idx button{font-size:18px;color:var(--mute);padding:4px 0;min-height:34px;transition:color .2s}
+.idx button:hover{color:#5c5c58}
+.idx sup{font-size:10px;margin-left:3px}
+.idx .hint{font-size:12px;color:var(--mute);margin-top:14px}
+.tools{position:fixed;right:clamp(18px,4vw,48px);bottom:24px;display:flex;gap:6px;z-index:5}
+.tools button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.tools button:hover{color:var(--ink);background:var(--line)}
+@media(max-width:700px){.iso{left:50%;top:44%}.idx{top:auto;bottom:80px;transform:none}.thread{display:none}.ttl{display:none}.top{grid-template-columns:1fr auto}}
+</style>
+<ul class="idx" id="idx"></ul>
+<div class="tools">
+  <button id="aboutBtn" aria-label="About this portfolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+</div>
+
+<style>
+.intro{position:fixed;inset:0;z-index:20;background:#000;display:none}
+.intro.on{display:block}
+.intro video,.intro img{position:fixed;object-fit:cover;background:#000;transition:all .9s cubic-bezier(.6,0,.2,1)}
+.intro .cap{position:absolute;left:clamp(18px,4vw,48px);bottom:36px;color:#fff;z-index:2;transition:opacity .4s;text-shadow:0 1px 18px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5)}
+.intro .cap b{display:block;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:300}
+.intro .cap span{font-size:14px;opacity:.75}
+.intro .bar{position:absolute;left:0;bottom:0;height:3px;background:#fff;width:0;z-index:2}
+.intro .ctl{position:absolute;right:clamp(18px,4vw,48px);bottom:28px;display:flex;gap:8px;z-index:2}
+.intro .ctl button{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:22px;height:40px;padding:0 16px;font-size:13px;background:rgba(0,0,0,.25)}
+.intro .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;color:#fff;border:1px solid #fff;border-radius:28px;height:56px;padding:0 26px;font-size:15px;background:rgba(0,0,0,.4)}
+.intro.fade{background:transparent}.intro.fade .cap,.intro.fade .ctl,.intro.fade .bar{opacity:0}
+</style>
+<div class="intro" id="intro" aria-live="polite">
+  <div class="cap"><b id="iT"></b><span id="iS"></span></div>
+  <div class="ctl"><button id="snd">Sound on</button><button id="skip">Skip to project →</button></div>
+  <div class="bar" id="bar"></div>
+  <button class="pb" id="pb" hidden>Play film</button>
+</div>
+
+<style>
+.proj{position:fixed;inset:0;z-index:15;background:var(--bg) radial-gradient(rgba(0,0,0,.085) 1px,transparent 1.3px) 0 0/22px 22px local;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .5s}
+.proj.on{opacity:1;pointer-events:auto}
+.pin{max-width:1180px;margin:0 auto;padding:96px clamp(18px,4vw,48px) 80px}
+.back{position:fixed;top:24px;left:clamp(18px,4vw,48px);z-index:16;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);font-size:13px;display:none}
+.proj.on~.back{display:block}
+.hero{aspect-ratio:16/9;background:#000;width:100%}
+.hero video,.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin:44px 0 28px;align-items:end}
+.ph h1{font-size:clamp(36px,5vw,52px);line-height:1.05;font-weight:300;margin:0 0 8px;text-wrap:balance}
+.ph .sub{color:var(--mute);margin:0}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;margin:0}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.sec{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;padding:36px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:15px;font-weight:400;margin:0}
+.fl{font-weight:700;color:var(--ink)}
+.ttl,.ph h1,.sec h2,.nextp button{color:var(--mute)}
+.ttl b{color:var(--ink);font-weight:700}.ttl span{color:var(--mute)}
+.intro .fl{color:#fff}
+.sec p{margin:0 0 12px;max-width:68ch;font-size:16px}
+.sec ul{margin:0;padding-left:18px;max-width:68ch;font-size:16px}.sec li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:6px}
+.grid figure{margin:0}
+.grid img,.grid video{width:100%;display:block;background:var(--card);border-radius:2px}
+.grid figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.grid .w2{grid-column:span 2}
+@media(max-width:700px){.ph,.sec{grid-template-columns:1fr;gap:14px}.grid .w2{grid-column:auto}}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;row-gap:14px;margin:2px 0 8px}
+.step{display:flex;align-items:stretch}
+.box{border:1.5px solid var(--ink);padding:10px 12px;width:168px;min-height:96px;background:var(--bg)}
+.box.me{background:var(--ink);color:var(--bg)}
+.box b{display:block;font-size:13px;font-weight:600}
+.box span{display:block;font-size:12.5px;line-height:1.4;margin-top:4px}
+.arr{width:26px;text-align:center;font-size:16px;align-self:center}
+.key{font-size:13px;color:var(--mute);margin:6px 0 26px!important;display:flex;align-items:center;gap:6px}
+.k{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink)}.k.me{background:var(--ink)}.k+.k,.key i:nth-of-type(2){margin-left:10px}
+@media(max-width:700px){.flow{flex-direction:column}.step{flex-direction:column;align-items:stretch}.box{width:100%;min-height:0}.arr{width:auto;transform:rotate(90deg);padding:4px 0}}
+.nextp{display:flex;justify-content:space-between;align-items:center;padding-top:36px;border-top:1px solid var(--line);gap:12px}
+.nextp button{font-size:clamp(22px,3vw,32px);font-weight:300;text-align:left}
+.nextp span{color:var(--mute);font-size:13px}
+</style>
+<section class="proj" id="proj" aria-label="Project"><div class="pin" id="pin"></div></section>
+<button class="back" id="back">← All folders</button>
+
+<style>
+.about{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35);display:none;place-items:center;padding:20px}
+.about.on{display:grid}
+.about div{background:var(--bg);max-width:520px;padding:32px;border-radius:4px}
+.about h2{margin:0 0 12px;font-size:24px;font-weight:500}
+.about p{margin:0 0 12px}
+.about button{margin-top:6px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:22px}
+</style>
+<div class="about" id="about" role="dialog" aria-modal="true" aria-labelledby="abT"><div>
+  <h2 id="abT">About this portfolio</h2>
+  <p>Hi, I'm Adithi Shenoy. This term I made three worlds: a film, a game and an immersive experience. Looking back, they tell one story — about the spaces built for us, and what it takes to break out of them.</p>
+  <p>In <i>Mom</i>, a woman is stuck in a loop she can't escape. In <i>The Little White Town</i>, a doll escapes through imagination. In <i>The Wall</i>, you travel through time and space, and control it with your own hands. Next term: a figure learning to let go.</p>
+  <p style="color:var(--mute);font-size:13px">Every image and clip in the stack is a card. Pick a folder from the index, or click any card.</p>
+  <button id="abX">Close</button>
+</div></div>
+
+<script>
+{
+const V=(f,c,w)=>({v:f,c,w}),I=(f,c,w)=>({i:f,c,w});
+const P=[
+{id:'mom',name:'Mom',theme:'Cinematic worlding · Storytelling',sub:'A short film by Spilled Milk Studios',video:'mom_final',start:9,
+ meta:[['Type','Short film, 3 min'],['Team','Yingchu (Loryc) Liu, Adithi Shenoy, Reem (Ryma) Alshatti, Ana Bolintineanu, Aaron Han'],['My role','Story twist, compositing, 3D simulation reveal, post-production'],['Tools','Green screen, Sony camera, Blender, After Effects']],
+ concept:['<i>Mom</i> began with the Frankfurt Kitchen, Margarete Schütte-Lihotzky\'s 1926 kitchen, designed so every movement a woman made could be measured and made efficient.','What if this model kitchen were used to programme robots, using the norms society sets for a mother? Our film follows a woman who believes she is human. Her family\'s voices instruct her faster and faster until she breaks, and discovers she is a robot: one test kitchen among hundreds, running the same simulation. The twist and the ending were mine.'],
+ insp:[I('mom_va1','The Frankfurt Kitchen at the V&A, photographed on our visit'),I('mom_label','The museum label: 10,000 of these kitchens were built for Frankfurt housing'),I('mom_research','Research board: the original plans, movement lines and the work triangle',1),I('mom_refs','References: Coraline\'s Other Mother, Terminator 2, Ghost in the Shell, sci-fi kitchens, endless white rooms',1)],
+ flow:[['Research','Visited the V&A store and photographed the Frankfurt Kitchen; studied its plans and movement lines',0],['Concept','Team brainstorm on societal norms set for a mother',0],['The twist','My ending: she is a robot, the voices are efficiency tests, all a simulation',1],['Storyboard','Reem storyboarded every frame',0],['Shoot','Two days on green screen, three angles, a Hitchcock zoom on a dolly',1],['Composite','Alpha masks of the live footage placed in the CG kitchen in Blender',1],['Final scene','Modelled and lit the dark sci-fi grid of box kitchens, rendered the camera move',1],['Post','Stitched renders in After Effects, added audio, titles and credits',1]],
+ proc:[V('mom_animatic','Storyboard animatic by Reem, with sound cues',1),V('mom_shoot','Filming day: green screen, three angles, lights adjusted to cut shadows and spill'),V('mom_shoot2','On set'),I('mom_sim','My final render: the isometric simulation, every kitchen one box in an endless grid',1),V('mom_grid','My final reveal: the camera pulls back to a grid of box kitchens',1),I('mom_team','The team')],
+ role:['Plotted the twist: the simulation, her being a robot, the voices as efficiency tests','Part of the filming crew across the two-day shoot','Made alpha masks of the live footage and placed them inside the Blender kitchen','Modelled and lit the final simulation reveal, including the grid shot','Stitched the Blender renders into video and exported the final shots'],
+ refl:['Rendering in Blender took the longest, and matching Blender\'s light to the real footage was the hardest part: it had to feel relaxed and unsettling at once. The ending had to land like a Black Mirror episode, so its eerie light mattered most.','The coolest shot to film was the Hitchcock zoom on a dolly. I learned that a precise storyboard is what makes a two-day shoot possible.']},
+{id:'little-white-town',name:'The Little White Town',theme:'Videogame worlding · Agency',sub:'The Little White Town of Never Weary — a 2.5D platformer',video:'nw_final',
+ meta:[['Type','2.5D side-scrolling platformer'],['Team','Dream Girls & Boy: Abdul, Adithi, Alexia, Christine'],['My role','Pop-up concept, blockout, all mechanics and Blueprints, level, final build'],['Tools','Unreal Engine 5, Blueprints']],
+ concept:['Based on <i>The Little White Town of Never Weary</i> by Jessie M. King, a Glasgow Style illustrator who wanted children to be more creative. Miriam is a doll in a nursery dollhouse, trapped in an empty room. A human appears, and Miriam sees her as a fairy godmother who gives her the gift of creativity.','With a paintbrush she paints a town of her own: through a forest, across the water, into a city full of life. The game plays with scale: Miriam starts tiny among real paintbrushes and carving tools, and a small pen grows into a bridge.'],
+ insp:[I('nw_g2','The painted town, in game',1),I('nw_board','Research board: Jessie M. King\'s doll\'s house, Glasgow Style, 2.5D games',1),I('nw_popup2','Pop-up books — the reference behind my core mechanic'),I('nw_popup1','Paper unfolding into scenes')],
+ flow:[['Research','Jessie M. King\'s doll\'s house and book; nurseries and fantasy',0],['Concept','My pop-up book mechanic; Glasgow Style; layered 2.5D like Hollow Knight',1],['Blockout','Rough level from the side-scroller template; first Blueprint tests',1],['Assets','Team\'s 2D illustrations, converted into 3D platforms',1],['Mechanics','Pop-up architecture, pen bridge, moving, falling and bouncing platforms, stars, inventory, respawns',1],['Character','Rigged Miriam onto the Unreal mannequin',1],['World','Town layout, lighting, fog, music, UI and transitions',1],['Final game','Full playthrough, from dollhouse to flight',1]],
+ proc:[I('nw_sketch','My first level sketch'),V('nw_blockout','Rough blockout in Unreal with the first papercraft platforms'),V('nw_retarget','Retargeting animations onto Miriam'),V('nw_test','Testing mechanics: stars, HUD, moving platforms'),I('nw_storyboard','Storyboard: the dollhouse opening (left), then Miriam\'s journey through the painted town to the ending (right)',1),I('nw_g1','Forest'),I('nw_g3','Three stars'),I('nw_g4','The pen bridge'),I('nw_team','The team')],
+ role:['The pop-up book idea, from researching children\'s books','Rough blockout from the side-scroller template, and the first Blueprint tests','Converted the 2D illustrations into 3D platforms','Every mechanic: extending pen, moving, falling and bouncing platforms, stars, inventory, pen and scissors to leave the house, respawns, moving characters','Built the level, town layout, lighting, fog, audio, UI, transitions and final gameplay'],
+ refl:['The hardest parts were bringing my teammates\' materials into Unreal and fixing the platform respawns. The best part was the atmosphere: calm and soothing with the music, and almost every frame works as a picture.','I learned how one mechanic — paper popping up — can carry a whole story.']},
+{id:'the-wall',name:'The Wall',theme:'Immersive worlding · Embodiment',sub:'Japan Through The Wall — mixed reality and sound',video:'wall_final',
+ meta:[['Type','VR / MR experience, Meta Quest 3'],['Team','Time Not Found: Abhishek, Adithi Shenoy, Ninglu Jiang, Jingshu Zhang'],['My role','Reception concept, colour reveal, every Blueprint and scene in Unreal'],['Tools','Unreal Engine 5.5, Meta Quest 3, spatial audio']],
+ concept:['The Wall is a building in Tokyo by Branson Coates, designed to look as if it had stood forever, with a Roman influence — though Rome never reached Japan. A clock sits at the centre of its facade. We made the wall a window onto Japan across time: you stand inside it, looking out, with time in your hands.','Turn the clock back and an imagined Roman-influenced Tokyo rises from the floor like a theatre set; forward, and 1980s bubble-era Tokyo appears. Everything starts white. Point the sound dial left or right, and that side fills with colour and life.'],
+ insp:[I('wall_clock','My sketch of the clock on The Wall\'s facade'),I('wall_tokyo','1980s Tokyo, the receptionist and the two dials',1)],
+ flow:[['Research','The Wall in Tokyo, the clock on its facade, the architect\'s drawings',0],['Prototype','My clock Blueprint: turning it peels the facade\'s layers',1],['VR test','A first headset test with a 360\u00b0 collage',1],['Feedback','Tutors: Dogville staging, tuning like a radio; panoramas dropped',0],['Redesign','My reception as a bridge between times; Rome-influenced Japan and 1980s Tokyo; two dials',1],['Build','Rising Blueprints for 215 pieces, black-and-white-to-colour materials, spatial sound, the receptionist',1],['Hardware','Teammate\'s 3D-printed clock on the Quest controller, linked to my Blueprints',0],['Test','In-headset testing and the final experience',1]],
+ proc:[V('wall_proto','First prototype: turning the clock peels the facade\'s layers'),V('wall_360','Early VR test with a 360° collage — later dropped'),I('wall_sb1','Storyboard: passthrough classroom'),I('wall_sb2','The Wall appears with the clock'),I('wall_sb4','Reception: Rome or 1980s Tokyo'),I('wall_sb6','Scenes rise as the dial tunes the sound'),V('wall_colour','Rome rising white, then filling with colour',1),I('wall_how','How The Wall works: the player journey',1),I('wall_bp','The Blueprints behind The Wall',1),V('wall_headset','Testing in the headset')],
+ role:['The reception as a bridge between times, inspired by The Grand Budapest Hotel','The black-and-white-to-colour idea and its dynamic materials','The first clock and peeling-layer Blueprints, then the 360° VR test','Rising Blueprints for over two hundred pieces modelled by a teammate, placed in Unreal','Sound dial steering spatial audio; the receptionist; every stage of the experience','Linked my teammate\'s 3D-printed clock on the Quest controller to my Blueprints'],
+ refl:['It was my first VR project. With one shared headset we tested too little, and The Wall itself deserved more presence.','Next time I\'d use hand tracking, so people could pluck sound like strings.']},
+{id:'next-term',name:'Next term',theme:'New project · Letting go',sub:'Threads — a game about letting go',image:'nx_world',
+ meta:[['Type','2D top-down videogame'],['Style','Hand-drawn black and white, inspired by Kids'],['Tools','Unreal Engine, procedural paths, TouchDesigner tests']],
+ concept:['When our tutor first explained this year\'s brief, I drew a world built from ordinary things melting into arches, stairs and ornament. Next term, I want to make a game about letting go.','A small black figure moves through a world built from threads. Every connection it holds becomes architecture — a bridge, a floor, a wall — grown procedurally from what it carries. Sometimes it can\'t hold on: the camera slows, a thread frays, and snaps. The structure falls away and a new path forms.'],
+ game:['<b>The figure.</b> You play a small black figure, drawn in ink on a white world, seen from above. Everything is hand-drawn and monochrome, in the spirit of the game Kids.','<b>The threads.</b> The figure is tied by thin drawn threads to the things it is used to: a place, a relationship, a routine, an old version of itself. The game never says exactly what each thread is, so every player brings their own meaning.','<b>Architecture from connection.</b> The world is not fixed. Every thread the figure holds becomes structure ahead of it \u2014 a bridge, a floor, a wall \u2014 generated procedurally as it moves. Space is made of relationships, not walls.','<b>Choices.</b> At crossroads the path splits. Each choice pulls some threads tighter and stretches others, and the path and buildings grow differently in response.','<b>Letting go.</b> Sometimes the figure cannot carry everything. The camera slowly zooms into a single thread as it frays and snaps, like a pen line tearing. The architecture it held falls away, and a new path forms \u2014 often lighter and more open.','<b>The ending.</b> The game is about accepting loss, not winning. At the end your journey is drawn as a map of dots and lines: the threads you kept and the ones you let go. Every player\u2019s map is different.'],
+ insp:[I('nx_map','Mind map: worlding, memory, dream, fragments, simulation'),I('nx_p1','Threads between people'),I('nx_p3','Memories as layered sheets'),I('nx_p4','The self breaking into fragments'),I('nx_p2','A map of dots and lines'),I('nx_mood','Moodboard: Kids, Plug & Play, Hidden Folks, Inside and Limbo, Chiharu Shiota, Tschumi',1)],
+ flow:[['Sketch','Worldbuilding drawing and mind map',1],['Moodboard','Kids, Plug & Play, Shiota, Tschumi',1],['One thread','Prototype how a thread holds, stretches and snaps',1],['Paths','Procedural architecture that grows from held threads',1],['The snap','The slow zoom as a thread breaks',1],['Playtest','Test the choices and the ending map',1]],
+ proc:[],
+ role:['Personal agenda: how we attach to the familiar — places, people, routines — and what happens when we leave it behind','Chronotope: an abstract monochrome world, here and now, inside someone in transition','Agenda: space is made of relationships, not walls (Chiharu Shiota, Bernard Tschumi). Letting go isn\'t failure: the world becomes lighter','Method: prototype a single thread first — how it holds, stretches and snaps'],
+ refl:[]}
+];
+const $=s=>document.querySelector(s),iso=$('#iso'),tip=$('#tip');
+const items=[];P.forEach((p,g)=>[...p.insp,...p.proc,(p.video?{v:p.video,c:'Final',hero:1}:null)].filter(Boolean).forEach(x=>items.push({...x,g})));
+// stack
+const gap=13,ggap=70;let z=0,last=-1;const starts=[];
+items.forEach((it,n)=>{if(it.g!==last){if(last>-1)z+=ggap;starts[it.g]=z;last=it.g}it.z=z;z+=gap});
+const half=z/2;
+{const n={},k={};items.forEach(it=>n[it.g]=(n[it.g]||0)+1);items.forEach(it=>{const i=k[it.g]=(k[it.g]??-1)+1;it.o=i===0?1:(0.8-0.62*(i-1)/Math.max(1,n[it.g]-2)).toFixed(2)})}
+// front of the stack (lower left) = first folder, so the term reads front to back
+iso.innerHTML=items.slice().reverse().map(it=>{const n=items.indexOf(it);return `<div class="c${it.v?' vid':''}" data-n="${n}" data-g="${it.g}" style="--o:${it.o};transform:translateZ(${(half-it.z).toFixed(1)}px)"><img src="m/t_${it.v||it.i}.jpg" alt="" loading="lazy"></div>`}).join('')+
+ P.map((p,g)=>`<div class="glabel" style="transform:translateZ(${(half-starts[g]+6).toFixed(1)}px) rotateX(-90deg) rotateZ(-90deg) scaleX(-1)">${p.name}</div>`).join('');
+{let d='';for(let zz=-(half+360);zz<=half+360;zz+=44){const o=Math.max(0,1-Math.max(0,Math.abs(zz)-half)/520);d+=`<i class="dot" style="opacity:${o.toFixed(2)};transform:translateZ(${zz.toFixed(1)}px) rotateX(90deg)"></i>`};iso.insertAdjacentHTML('afterbegin',d)}
+const FL=root=>(root||document).querySelectorAll('.glabel,.idx button,.ph h1,.sec h2,#iT,.nextp button').forEach(el=>{if(el.querySelector('.fl'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const i=n.data.search(/\S/);if(i<0)continue;const b=document.createElement('b');b.className='fl';b.textContent=n.data[i];const rest=n.splitText(i);rest.data=rest.data.slice(1);rest.before(b);break}});
+const cards=[...iso.querySelectorAll('.c')];
+const fit=()=>{const w=innerWidth,h=innerHeight;iso.style.setProperty('--s',Math.min(w/(w<700?860:1150),h/760,1.25).toFixed(3))};fit();addEventListener('resize',fit);
+const lift=(g)=>cards.forEach(c=>{const on=g===null||+c.dataset.g===g;c.classList.toggle('dim',!on);c.classList.toggle('up',g!==null&&on);const zz=c.style.transform.match(/translateZ\([^)]*\)/)[0];c.style.transform=zz+(g!==null&&on?' translateY(-22px)':'')});
+iso.addEventListener('mouseover',e=>{const c=e.target.closest('.c');if(!c)return;const it=items[c.dataset.n];tip.textContent=P[it.g].name+' — '+it.c;tip.style.opacity=1;const zz=c.style.transform.match(/translateZ\([^)]*\)/)[0];c.style.transform=zz+' translateY(-30px)'});
+iso.addEventListener('mouseout',e=>{const c=e.target.closest('.c');if(!c)return;tip.style.opacity=0;const zz=c.style.transform.match(/translateZ\([^)]*\)/)[0];c.style.transform=zz});
+addEventListener('mousemove',e=>{tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px'});
+iso.addEventListener('click',e=>{const c=e.target.closest('.c');if(c)open(+c.dataset.g)});
+// index
+const cnt=g=>items.filter(i=>i.g===g).length;
+$('#idx').innerHTML=`<li><button data-g="-1" class="on">all<sup>${items.length}</sup></button></li>`+P.map((p,g)=>`<li><button data-g="${g}">${p.name.toLowerCase()}<sup>${cnt(g)}</sup></button></li>`).join('')+`<li class="hint">hover to lift · click to open</li>`;
+FL();
+$('#idx').addEventListener('mouseover',e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;lift(g<0?null:g)});
+$('#idx').addEventListener('mouseleave',()=>lift(null));
+$('#idx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;if(g>=0)open(g)});
+// clock
+
+// project page
+const fig=x=>`<figure class="${x.w?'w2':''}">${x.v?`<video src="m/${x.v}.mp4" poster="m/t_${x.v}.jpg" muted loop playsinline preload="none" controls></video>`:`<img src="m/${x.i}.jpg" alt="${x.c.replace(/"/g,'&quot;')}" loading="lazy">`}<figcaption>${x.c}</figcaption></figure>`;
+const render=g=>{const p=P[g],n=P[(g+1)%P.length];$('#pin').innerHTML=
+ `<div class="hero" id="hero"></div>
+ <div class="ph"><div><h1>${p.name}</h1><p class="sub">${p.sub} · ${p.theme}</p></div><dl class="meta">${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join('')}</dl></div>
+ <div class="sec"><h2>${g===3?'The idea':'Concept'}</h2><div>${p.concept.map(t=>`<p>${t}</p>`).join('')}</div></div>
+ ${p.game?`<div class="sec"><h2>The game</h2><div>${p.game.map(t=>`<p>${t}</p>`).join('')}</div></div>`:''}
+ <div class="sec"><h2>${g===3?'Mind map and references':'Inspiration'}</h2><div class="grid">${p.insp.map(fig).join('')}</div></div>
+ ${(p.proc.length||p.flow)?`<div class="sec"><h2>${g===3?'Plan':'Process'}</h2><div>${p.flow?`<div class="flow">${p.flow.map((f,k)=>`<div class="step"><div class="box${f[2]?' me':''}"><b>${f[0]}</b><span>${f[1]}</span></div>${k<p.flow.length-1?'<span class="arr" aria-hidden="true">→</span>':''}</div>`).join('')}</div><p class="key"><i class="k me"></i>${g===3?'planned':'my part'} <i class="k"></i>team</p>`:''}${p.proc.length?`<div class="grid">${p.proc.map(fig).join('')}</div>`:''}</div></div>`:''}
+ <div class="sec"><h2>${g===3?'Four questions':'My role'}</h2><ul>${p.role.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+ ${p.refl.length?`<div class="sec"><h2>Reflection</h2><div>${p.refl.map(t=>`<p>${t}</p>`).join('')}</div></div>`:''}
+ <div class="nextp"><span>Next folder</span><button id="nx" data-g="${(g+1)%P.length}">${n.name} →</button></div>`;
+ FL($('#pin'));
+ $('#nx').onclick=()=>{close(true);setTimeout(()=>open((g+1)%P.length),60)};
+ // autoplay grid clips when visible
+ const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
+ $('#pin').querySelectorAll('.grid video').forEach(v=>io.observe(v));};
+const intro=$('#intro'),proj=$('#proj');let media=null,timer=null,raf=null;
+function open(g){const p=P[g];lift(g);location.hash=p.id;render(g);proj.scrollTop=0;
+ $('#iT').textContent=p.name;FL($('#intro'));$('#iS').textContent=p.theme;intro.className='intro on';
+ media=document.createElement(p.video?'video':'img');$('#pb').hidden=true;
+ const dur=p.video?9000:4500;
+ const go=()=>{if(raf)return;const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/dur);$('#bar').style.width=k*100+'%';if(k<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);timer=setTimeout(settle,dur)};
+ raf=null;$('#bar').style.width=0;
+ if(p.video){media.muted=true;media.setAttribute('muted','');media.setAttribute('playsinline','');media.preload='auto';media.poster='m/t_'+p.video+'.jpg';media.src='m/'+p.video+'.mp4'+(p.start?'#t='+p.start:'');
+  media.addEventListener('playing',go,{once:true});
+  const tryPlay=()=>media.play().catch(()=>{$('#pb').hidden=false});
+  media.addEventListener('canplay',tryPlay,{once:true});tryPlay();
+  $('#pb').onclick=()=>{$('#pb').hidden=true;media.play().catch(()=>{})};}
+ else{media.src='m/'+p.image+'.jpg';media.alt='';media.style.objectFit='contain';media.style.background='#fff';go()}
+ Object.assign(media.style,{left:0,top:0,width:'100vw',height:'100vh'});intro.prepend(media);
+ $('#snd').style.display=p.video?'':'none';$('#snd').textContent='Sound on';}
+function settle(){clearTimeout(timer);cancelAnimationFrame(raf);if(!media)return;proj.classList.add('on');
+ const h=$('#hero').getBoundingClientRect();intro.classList.add('fade');
+ Object.assign(media.style,{left:h.left+'px',top:h.top+'px',width:h.width+'px',height:h.height+'px'});
+ setTimeout(()=>{if(!media)return;Object.assign(media.style,{position:'static',width:'100%',height:'100%',left:'',top:'',transition:'none'});$('#hero').appendChild(media);if(media.tagName==='VIDEO'){media.controls=true;media.loop=true;media.play().catch(()=>{})}intro.className='intro'},950)}
+function close(keepHash){clearTimeout(timer);cancelAnimationFrame(raf);raf=null;intro.className='intro';if(media){media.remove();media=null}proj.classList.remove('on');lift(null);if(!keepHash)history.replaceState(null,'',location.pathname+location.search)}
+$('#skip').onclick=settle;$('#back').onclick=()=>close();
+$('#snd').onclick=()=>{if(media&&media.tagName==='VIDEO'){media.muted=!media.muted;media.play().catch(()=>{});$('#snd').textContent=media.muted?'Sound on':'Sound off'}};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#about').classList.contains('on'))$('#about').classList.remove('on');else if(proj.classList.contains('on')||intro.classList.contains('on'))close()}});
+$('#aboutBtn').onclick=()=>$('#about').classList.add('on');$('#abX').onclick=()=>$('#about').classList.remove('on');
+$('#about').onclick=e=>{if(e.target.id==='about')$('#about').classList.remove('on')};
+const fromHash=()=>{const g=P.findIndex(p=>p.id===location.hash.slice(1));if(g>-1&&!proj.classList.contains('on')&&!intro.classList.contains('on'))open(g)};
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>
