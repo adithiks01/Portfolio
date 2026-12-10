@@ -6,7 +6,7 @@
 <title>Worlding models — Term 1 portfolio</title>
 <meta name="claude:search" content="A design portfolio website for a first term of computational and visual architecture work: a short film, a videogame and a VR experience, plus an idea for the next project. The home page shows every image and clip as a long isometric stack of cards on white with a small index; opening a folder plays its film full screen, then reveals the process, role and reflection. Minimal, archival, like a card index or a contact sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap">
 <style>
 /* VOICE: quiet, archival, precise — a studio contact sheet.
    IDEA: the term as a stack of index cards; each folder lifts out of the stack.
@@ -23,6 +23,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
 
 <style>
 .top{position:fixed;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:28px clamp(18px,4vw,48px);z-index:5;pointer-events:none}
@@ -121,16 +122,23 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .grid figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .grid .w2{grid-column:span 2}
 @media(max-width:700px){.ph,.sec{grid-template-columns:1fr;gap:14px}.grid .w2{grid-column:auto}}
-.flow{display:flex;flex-wrap:wrap;align-items:stretch;row-gap:14px;margin:2px 0 8px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;row-gap:22px;margin:8px 0 10px;font-family:Caveat,"Segoe Print","Comic Sans MS",cursive}
 .step{display:flex;align-items:stretch}
-.box{border:1.5px solid var(--ink);padding:10px 12px;width:168px;min-height:96px;background:var(--bg)}
-.box.me{background:var(--ink);color:var(--bg)}
-.box b{display:block;font-size:13px;font-weight:600}
-.box span{display:block;font-size:12.5px;line-height:1.4;margin-top:4px}
-.arr{width:26px;text-align:center;font-size:16px;align-self:center}
-.key{font-size:13px;color:var(--mute);margin:6px 0 26px!important;display:flex;align-items:center;gap:6px}
-.k{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink)}.k.me{background:var(--ink)}.k+.k,.key i:nth-of-type(2){margin-left:10px}
-@media(max-width:700px){.flow{flex-direction:column}.step{flex-direction:column;align-items:stretch}.box{width:100%;min-height:0}.arr{width:auto;transform:rotate(90deg);padding:4px 0}}
+.box{position:relative;padding:12px 14px 12px;width:172px;min-height:104px;background:var(--bg);transform:rotate(var(--r,0deg))}
+.box::before{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:14px 3px 12px 4px/4px 12px 3px 14px;filter:url(#rough);pointer-events:none}
+.box::after{content:"";position:absolute;inset:3px -3px -3px 3px;border:1px solid var(--ink);border-radius:3px 13px 4px 12px/12px 4px 13px 3px;filter:url(#rough);opacity:.35;pointer-events:none}
+.box.me{background:transparent;color:#fff}
+.box.me::before{background:var(--ink)}
+.box b,.box span{position:relative;z-index:1}
+.box b{display:block;font-size:22px;line-height:1.05;font-weight:700}
+.box span{display:block;font-size:17px;line-height:1.15;margin-top:5px}
+.step:nth-child(4n+1) .box{--r:-1.2deg}.step:nth-child(4n+2) .box{--r:.9deg}.step:nth-child(4n+3) .box{--r:-.5deg}.step:nth-child(4n) .box{--r:1.3deg}
+.arr{width:40px;align-self:center;display:flex;justify-content:center}
+.arr svg{width:34px;height:20px;overflow:visible;filter:url(#rough)}
+.arr path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.key{font:19px/1 Caveat,cursive;color:var(--mute);margin:6px 0 26px!important;display:flex;align-items:center;gap:6px}
+.k{display:inline-block;width:14px;height:12px;border:2px solid var(--ink);border-radius:5px 2px 4px 2px/2px 4px 2px 5px;filter:url(#rough)}.k.me{background:var(--ink)}.k+.k,.key i:nth-of-type(2){margin-left:10px}
+@media(max-width:700px){.flow{flex-direction:column}.step{flex-direction:column;align-items:stretch}.box{width:100%;min-height:0}.arr{width:auto;transform:rotate(90deg);padding:8px 0}}
 .nextp{display:flex;justify-content:space-between;align-items:center;padding-top:36px;border-top:1px solid var(--line);gap:12px}
 .nextp button{font-size:clamp(22px,3vw,32px);font-weight:300;text-align:left}
 .nextp span{color:var(--mute);font-size:13px}
@@ -182,14 +190,14 @@ const P=[
  proc:[V('wall_proto','First prototype: turning the clock peels the facade\'s layers'),V('wall_360','Early VR test with a 360° collage — later dropped'),I('wall_sb1','Storyboard: passthrough classroom'),I('wall_sb2','The Wall appears with the clock'),I('wall_sb4','Reception: Rome or 1980s Tokyo'),I('wall_sb6','Scenes rise as the dial tunes the sound'),V('wall_colour','Rome rising white, then filling with colour',1),I('wall_how','How The Wall works: the player journey',1),I('wall_bp','The Blueprints behind The Wall',1),V('wall_headset','Testing in the headset')],
  role:['The reception as a bridge between times, inspired by The Grand Budapest Hotel','The black-and-white-to-colour idea and its dynamic materials','The first clock and peeling-layer Blueprints, then the 360° VR test','Rising Blueprints for over two hundred pieces modelled by a teammate, placed in Unreal','Sound dial steering spatial audio; the receptionist; every stage of the experience','Linked my teammate\'s 3D-printed clock on the Quest controller to my Blueprints'],
  refl:['It was my first VR project. With one shared headset we tested too little, and The Wall itself deserved more presence.','Next time I\'d use hand tracking, so people could pluck sound like strings.']},
-{id:'next-term',name:'Next term',theme:'New project · Letting go',sub:'Threads — a game about letting go',image:'nx_world',
+{id:'next-term',name:'Next term',theme:'New project · People and places',sub:'Threads — a game about the people we hold on to, and the places they leave behind',image:'nx_cover',
  meta:[['Type','2D top-down videogame'],['Style','Hand-drawn black and white, inspired by Kids'],['Tools','Unreal Engine, procedural paths, TouchDesigner tests']],
- concept:['When our tutor first explained this year\'s brief, I drew a world built from ordinary things melting into arches, stairs and ornament. Next term, I want to make a game about letting go.','A small black figure moves through a world built from threads. Every connection it holds becomes architecture — a bridge, a floor, a wall — grown procedurally from what it carries. Sometimes it can\'t hold on: the camera slows, a thread frays, and snaps. The structure falls away and a new path forms.'],
- game:['<b>The figure.</b> You play a small black figure, drawn in ink on a white world, seen from above. Everything is hand-drawn and monochrome, in the spirit of the game Kids.','<b>The threads.</b> The figure is tied by thin drawn threads to the things it is used to: a place, a relationship, a routine, an old version of itself. The game never says exactly what each thread is, so every player brings their own meaning.','<b>Architecture from connection.</b> The world is not fixed. Every thread the figure holds becomes structure ahead of it \u2014 a bridge, a floor, a wall \u2014 generated procedurally as it moves. Space is made of relationships, not walls.','<b>Choices.</b> At crossroads the path splits. Each choice pulls some threads tighter and stretches others, and the path and buildings grow differently in response.','<b>Letting go.</b> Sometimes the figure cannot carry everything. The camera slowly zooms into a single thread as it frays and snaps, like a pen line tearing. The architecture it held falls away, and a new path forms \u2014 often lighter and more open.','<b>The ending.</b> The game is about accepting loss, not winning. At the end your journey is drawn as a map of dots and lines: the threads you kept and the ones you let go. Every player\u2019s map is different.'],
- insp:[I('nx_map','Mind map: worlding, memory, dream, fragments, simulation'),I('nx_p1','Threads between people'),I('nx_p3','Memories as layered sheets'),I('nx_p4','The self breaking into fragments'),I('nx_p2','A map of dots and lines'),I('nx_mood','Moodboard: Kids, Plug & Play, Hidden Folks, Inside and Limbo, Chiharu Shiota, Tschumi',1)],
- flow:[['Sketch','Worldbuilding drawing and mind map',1],['Moodboard','Kids, Plug & Play, Shiota, Tschumi',1],['One thread','Prototype how a thread holds, stretches and snaps',1],['Paths','Procedural architecture that grows from held threads',1],['The snap','The slow zoom as a thread breaks',1],['Playtest','Test the choices and the ending map',1]],
+ concept:['When our tutor first explained this year\'s brief, I drew a world built from ordinary things melting into arches, stairs and ornament. Next term, I want to make a game about how people shape the places we live in.','A small black figure is tied by threads to the people in its life. Each person brings a layer of city: their streets, their lamps, their bus stop. The layers are stacked like tracing paper, so places are constantly being rewritten. When a thread snaps, the person becomes a white cut-out, and their city fades beneath the others. It doesn\'t disappear; it just stops being where you live.'],
+ game:['<b>The figure.</b> You play a small black figure in a hand-drawn monochrome world, seen from above.','<b>The threads are people.</b> Each thread ties the figure to someone: family, a friend, someone it has drifted from. The game never names them, so every player brings their own people.','<b>Places are layers.</b> Every person brings a translucent layer of city. The closer you are to someone, the sharper their place becomes. Places hold people, and people make places.','<b>Choices.</b> The people are spread across the world, and you can’t stay close to everyone. Moving towards one stretches the others.','<b>Letting go.</b> When a thread stretches too far, time slows and the camera zooms in as it frays and snaps. The person dissolves into fragments and leaves a white cut-out. Their city sinks into the fog.','<b>Rewriting.</b> New people appear faintly. Tie a thread and a new city is drawn over the old one.','<b>The ending.</b> Your journey becomes a map of dots and lines: who you held, who you lost, and the places in between.'],
+ insp:[I('nx_map','Mind map: worlding, memory, dream, fragments, simulation'),I('nx_world','My worldbuilding sketch'),I('nx_p1','Threads between people'),I('nx_p3','Memories as layered sheets'),I('nx_p4','The self breaking into fragments'),I('nx_p2','A map of dots and lines'),I('nx_mood','Moodboard: Kids, Plug & Play, Hidden Folks, Inside and Limbo, Chiharu Shiota, Tschumi',1)],
+ flow:[['Sketch','Worldbuilding drawing and mind map',1],['Moodboard','Kids, Shiota, Tschumi, layered and cut-out cities',1],['One thread','The figure, one person and one thread that stretches and snaps',1],['Layers','My own drawings as translucent layers of city that fade',1],['Rewriting','More people, new layers drawn over old ones, the map',1],['Playtest','Test the choices and the ending',1]],
  proc:[],
- role:['Personal agenda: how we attach to the familiar — places, people, routines — and what happens when we leave it behind','Chronotope: an abstract monochrome world, here and now, inside someone in transition','Agenda: space is made of relationships, not walls (Chiharu Shiota, Bernard Tschumi). Letting go isn\'t failure: the world becomes lighter','Method: prototype a single thread first — how it holds, stretches and snaps'],
+ role:['Personal agenda: how the places we live are shaped by the people in them, and what is left of a place when someone is gone','Chronotope: an abstract, layered city, here and now, inside someone who keeps moving between places and people','Agenda: architecture as a palimpsest of relationships (Chiharu Shiota, Bernard Tschumi). Places aren\'t erased by loss; they\'re rewritten','Method: build it in Unreal with my own drawings, step by step: the figure, one thread, one layer, then the whole system'],
  refl:[]}
 ];
 const $=s=>document.querySelector(s),iso=$('#iso'),tip=$('#tip');
@@ -228,7 +236,7 @@ const render=g=>{const p=P[g],n=P[(g+1)%P.length];$('#pin').innerHTML=
  <div class="sec"><h2>${g===3?'The idea':'Concept'}</h2><div>${p.concept.map(t=>`<p>${t}</p>`).join('')}</div></div>
  ${p.game?`<div class="sec"><h2>The game</h2><div>${p.game.map(t=>`<p>${t}</p>`).join('')}</div></div>`:''}
  <div class="sec"><h2>${g===3?'Mind map and references':'Inspiration'}</h2><div class="grid">${p.insp.map(fig).join('')}</div></div>
- ${(p.proc.length||p.flow)?`<div class="sec"><h2>${g===3?'Plan':'Process'}</h2><div>${p.flow?`<div class="flow">${p.flow.map((f,k)=>`<div class="step"><div class="box${f[2]?' me':''}"><b>${f[0]}</b><span>${f[1]}</span></div>${k<p.flow.length-1?'<span class="arr" aria-hidden="true">→</span>':''}</div>`).join('')}</div><p class="key"><i class="k me"></i>${g===3?'planned':'my part'} <i class="k"></i>team</p>`:''}${p.proc.length?`<div class="grid">${p.proc.map(fig).join('')}</div>`:''}</div></div>`:''}
+ ${(p.proc.length||p.flow)?`<div class="sec"><h2>${g===3?'Plan':'Process'}</h2><div>${p.flow?`<div class="flow">${p.flow.map((f,k)=>`<div class="step"><div class="box${f[2]?' me':''}"><b>${f[0]}</b><span>${f[1]}</span></div>${k<p.flow.length-1?'<span class="arr" aria-hidden="true"><svg viewBox="0 0 34 20"><path d="M2 11 C9 8.5 17 12 29 9.5"/><path d="M22 4.5 L30 9.6 L23.5 15.5"/></svg></span>':''}</div>`).join('')}</div><p class="key"><i class="k me"></i>${g===3?'planned':'my part'} <i class="k"></i>team</p>`:''}${p.proc.length?`<div class="grid">${p.proc.map(fig).join('')}</div>`:''}</div></div>`:''}
  <div class="sec"><h2>${g===3?'Four questions':'My role'}</h2><ul>${p.role.map(t=>`<li>${t}</li>`).join('')}</ul></div>
  ${p.refl.length?`<div class="sec"><h2>Reflection</h2><div>${p.refl.map(t=>`<p>${t}</p>`).join('')}</div></div>`:''}
  <div class="nextp"><span>Next folder</span><button id="nx" data-g="${(g+1)%P.length}">${n.name} →</button></div>`;
