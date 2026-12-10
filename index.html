@@ -79,7 +79,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .intro.on{display:block}
 .intro video,.intro img{position:fixed;object-fit:cover;background:#000;transition:all .9s cubic-bezier(.6,0,.2,1)}
 .intro .cap{position:absolute;left:clamp(18px,4vw,48px);bottom:36px;color:#fff;z-index:2;transition:opacity .4s;text-shadow:0 1px 18px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.5)}
-.intro .cap b{display:block;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:300}
+.intro .cap>b{display:block;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:300}
 .intro .cap span{font-size:14px;opacity:.75}
 .intro .bar{position:absolute;left:0;bottom:0;height:3px;background:#fff;width:0;z-index:2}
 .intro .ctl{position:absolute;right:clamp(18px,4vw,48px);bottom:28px;display:flex;gap:8px;z-index:2}
@@ -112,7 +112,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
 .fl{font-weight:700;color:var(--ink)}
 .ttl,.ph h1,.sec h2,.nextp button{color:var(--mute)}
 .ttl b{color:var(--ink);font-weight:700}.ttl span{color:var(--mute)}
-.intro .fl{color:#fff}
+.intro .fl{color:#fff;display:inline;font-size:inherit;font-weight:700}
 .sec p{margin:0 0 12px;max-width:68ch;font-size:16px}
 .sec ul{margin:0;padding-left:18px;max-width:68ch;font-size:16px}.sec li{margin:4px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:6px}
